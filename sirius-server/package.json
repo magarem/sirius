@@ -1,0 +1,19 @@
+{
+  "name": "sirius-server",
+  "version": "1.0.0",
+  "module": "src/index.ts",
+  "type": "module",
+  "dependencies": {
+    "@elysiajs/cors": "latest",
+    "@elysiajs/jwt": "latest",
+    "@nuxtjs/mdc": "^0.20.1",
+    "elysia": "latest",
+    "gray-matter": "latest",
+    "js-yaml": "latest",
+    "smol-toml": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "latest",
+    "bun-types": "latest"
+  }
+}

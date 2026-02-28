@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  # O seu novo Backend Bun
+
+  sirius-server:
+    container_name: sirius-server
+    build: ./sirius-server
+    restart: always
+    user: "1001:1001"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./sites:/app/sites
+    environment:
+      # Variáveis injetadas direto no process.env do Bun
+      - JWT_SECRET=sua_chave_aleatoria_super_secreta_sirius_2026
+      - APPS_ROOT=/app
+      - NODE_ENV=production
+
+  # O seu Frontend Nuxt atual
+  sirius-frontend:
+    container_name: sirius-frontend
+    build: ./sirius-frontend
+    restart: always
+    user: "1001:1001"
+    ports:
+      - "4003:3000"
+    environment:
+      - NUXT_HOST=0.0.0.0
+      # Aponta o SSR do Nuxt para o nome do container do backend na rede interna do Docker
+      - NUXT_PUBLIC_API_BASE=http://sirius-server:8080 
+    depends_on:
+      - sirius-server
